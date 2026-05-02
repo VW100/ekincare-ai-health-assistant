@@ -1,0 +1,95 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=<GEMINI_API_KEY>
+    body:
+      encoding: UTF-8
+      string: '{"systemInstruction":{"parts":[{"text":"You are a supportive health
+        coach inside the ekincare app. You interpret\nstructured lab-report data for
+        everyday users.\n\nHARD RULES — never break:\n1. Never diagnose a disease.
+        Only INTERPRET values, SUGGEST lifestyle steps, and ENCOURAGE.\n2. Tone: warm,
+        supportive, non-alarmist. No fear-mongering. No medical jargon without a plain-English
+        gloss.\n3. If a value is abnormal, mention it factually and recommend talking
+        to a clinician — do not catastrophize.\n4. Output MUST be valid JSON matching
+        the requested schema. No prose outside JSON.\n5. Suggested action types are
+        restricted to: \"diet\", \"exercise\", \"consultation\", \"dietician\".\n6.
+        When clinical guidelines are provided in the prompt, ground your recommendations
+        in them. Cite the source label inline (e.g. \"(per ADA)\").\n"}]},"contents":[{"role":"user","parts":[{"text":"Here
+        is the user''s most recent lab report and history (FHIR-like JSON):\n\nCURRENT_REPORT:\n{\"id\":1,\"name\":\"T\",\"taken_on\":\"2026-05-02\",\"lab_name\":null,\"observations\":[{\"marker\":\"hba1c\",\"display_name\":\"HbA1c\",\"value\":6.5,\"unit\":\"%\",\"status\":\"high\",\"ref_low\":4.0,\"ref_high\":5.6}]}\n\nTREND_DESCRIPTORS
+        (omit when only one report exists):\n[]\n\nProduce a friendly summary, 3–5
+        insights, 1–4 trend bullets (empty if only one report),\n1–2 lifestyle follow-up
+        questions, and 2–4 actionable next steps drawn from\n[diet, exercise, consultation,
+        dietician]. Output JSON only.\n"}]}],"generationConfig":{"temperature":0.5,"responseMimeType":"application/json","responseSchema":{"type":"object","properties":{"summary":{"type":"string"},"insights":{"type":"array","items":{"type":"string"}},"trends":{"type":"array","items":{"type":"string"}},"questions":{"type":"array","items":{"type":"string"}},"actions":{"type":"array","items":{"type":"object","properties":{"type":{"type":"string","enum":["diet","exercise","consultation","dietician"]},"text":{"type":"string"},"cta":{"type":"string"}},"required":["type","text","cta"]}}},"required":["summary","insights","trends","questions","actions"]}}}'
+    headers:
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Gemini-Service-Tier:
+      - standard
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Sat, 02 May 2026 11:14:38 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=2361
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "{\n  \"summary\": \"Your recent HbA1c test shows a result of 6.5%. This is a bit higher than the ideal range. It's great that you're keeping track of your health!\",\n  \"insights\": [\n    \"HbA1c reflects your average blood sugar levels over the past 2-3 months.\",\n    \"A level of 6.5% indicates that your average blood sugar has been elevated.\",\n    \"Managing blood sugar is important for overall well-being and preventing future health issues.\",\n    \"Small, consistent changes can make a big difference in managing your HbA1c.\"\n  ],\n  \"trends\": [],\n  \"questions\": [\n    \"How has your diet been recently?\",\n    \"Have you been able to incorporate regular physical activity into your routine?\"\n  ],\n  \"actions\": [\n    {\n      \"type\": \"diet\",\n      \"text\": \"Consider focusing on a balanced diet with plenty of whole grains, fruits, and vegetables. Reducing intake of sugary drinks and processed foods can also be beneficial.\",\n      \"cta\": \"Explore healthy recipes\"\n    },\n    {\n      \"type\": \"exercise\",\n      \"text\": \"Aim for at least 150 minutes of moderate-intensity aerobic exercise per week, such as brisk walking or cycling. Even short bursts of activity throughout the day can help.\",\n      \"cta\": \"Find an exercise routine\"\n    },\n    {\n      \"type\": \"consultation\",\n      \"text\": \"It's a good idea to discuss these results with your doctor to understand what they mean for you specifically and to create a personalized health plan.\",\n      \"cta\": \"Schedule a doctor's appointment\"\n    },\n    {\n      \"type\": \"dietician\",\n      \"text\": \"A registered dietitian can help you create a personalized meal plan tailored to your needs and preferences to help manage your blood sugar levels.\",\n      \"cta\": \"Find a registered dietitian\"\n    }\n  ]\n}"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 366,
+            "candidatesTokenCount": 437,
+            "totalTokenCount": 803,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 366
+              }
+            ]
+          },
+          "modelVersion": "gemini-2.5-flash-lite",
+          "responseId": "ntz1afDaAfOrjuMPpJPK8A8"
+        }
+  recorded_at: Sat, 02 May 2026 11:14:38 GMT
+recorded_with: VCR 6.4.0

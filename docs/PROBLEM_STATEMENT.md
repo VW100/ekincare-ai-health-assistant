@@ -1,0 +1,11 @@
+The Vision
+Healthcare is often reactive—people look at their blood reports once and then forget them. We want to build an AI Health Assistant that turns static lab results into a dynamic, ongoing conversation. Using your health data, the assistant will act as a proactive coach, helping you understand what your numbers mean for your daily diet, exercise, and long-term habits.
+ 
+Research
+You will begin by researching medical data standards (like FHIR/JSON) to understand how lab reports are structured. Since we are dealing with sensitive health information, a major part of this phase is designing for "Privacy by Design." You’ll explore how to handle health data securely while ensuring the AI follows clinical guidelines for "interpretation" rather than making a "diagnosis."
+POC & The RAG Pipeline
+You will develop a Retrieval-Augmented Generation (RAG) pipeline. This involves creating a system where the AI doesn't just rely on general knowledge but "retrieves" specific data from a user's health history to answer questions like, "Given my high cholesterol, what should my breakfast look like?" You will prototype the vector database and experiment with prompt engineering to ensure the bot’s tone is supportive and medically grounded.
+ekincare Ecosystem Integration
+In this stage, you will connect your AI model to the ekincare Electronic Health Record (EHR) database. The goal is to create "Action Loops": if the AI identifies a deficiency in a report, it should seamlessly suggest the next step within our app—whether that’s booking a teleconsultation with a specialist or starting a relevant 30-day wellness path.
+Enhancements & Predictive Insights
+To make the coach truly "smart," you will implement trend analysis. The bot should be able to compare a user's current report with their previous one and offer encouragement (e.g., "Your HbA1c has dropped by 0.5% since June—great progress!"). You will also explore multi-modal features, such as allowing users to take photos of their meals or prescriptions for the AI to analyze.

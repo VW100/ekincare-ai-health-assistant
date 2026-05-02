@@ -1,0 +1,14 @@
+/.bundle
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/storage/*
+.env
+!.env.test
+!.env.example
+.byebug_history
+*.log
+/db/*.sqlite3
+/coverage/
+node_modules/
